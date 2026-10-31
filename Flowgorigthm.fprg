@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="2.11">
+    <attributes>
+        <attribute name="name" value="PTIS"/>
+        <attribute name="authors" value="Student"/>
+        <attribute name="about" value="Passengers Transportation System route search"/>
+        <attribute name="saved" value="2026-10-31 12:22:19 pm"/>
+        <attribute name="created" value="2026-10-31 10:00:00 AM"/>
+        <attribute name="edited" value="2026-10-31 10:00:00 AM"/>
+        <attribute name="edited" value="TUFUVEhFVyBKVU5JT1IgQk9JTUE7REVTS1RPUC01VDQ2N0g4OzIwMjYtMTAtMzE7MTI6MjI6MTkgcG07MTszODkw"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="start, destination, again" type="String" array="False" size=""/>
+            <declare name="found" type="Boolean" array="False" size=""/>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <declare name="routeStart" type="String" array="True" size="3"/>
+            <declare name="routeDest" type="String" array="True" size="3"/>
+            <declare name="routeFare" type="Integer" array="True" size="3"/>
+            <assign variable="routeStart[0]" expression="&quot;Lumley&quot;"/>
+            <assign variable="routeDest[0]" expression="&quot;Kissy&quot;"/>
+            <assign variable="routeFare[0]" expression="10"/>
+            <assign variable="routeStart[1]" expression="&quot;Wellington&quot;"/>
+            <assign variable="routeDest[1]" expression="&quot;Lumley&quot;"/>
+            <assign variable="routeFare[1]" expression="8"/>
+            <assign variable="routeStart[2]" expression="&quot;Kissy&quot;"/>
+            <assign variable="routeDest[2]" expression="&quot;Wellington&quot;"/>
+            <assign variable="routeFare[2]" expression="12"/>
+            <do expression="again != &quot;N&quot; and again != &quot;n&quot;">
+                <output expression="&quot;WELCOME TO PASSENGERS TRANSPORTATION SYSTEM (PTIS)&quot;" newline="True"/>
+                <output expression="&quot;Enter starting point&quot;" newline="True"/>
+                <input variable="start"/>
+                <output expression="&quot;Enter your destination&quot;" newline="True"/>
+                <input variable="destination"/>
+                <while expression="start = &quot;&quot; or destination = &quot;&quot;">
+                    <output expression="&quot;Missing information, please enter again&quot;" newline="True"/>
+                    <output expression="&quot;Enter starting point&quot;" newline="True"/>
+                    <input variable="start"/>
+                    <output expression="&quot;Enter your destination&quot;" newline="True"/>
+                    <input variable="destination"/>
+                </while>
+                <assign variable="found" expression="false"/>
+                <for variable="i" start="0" end="2" direction="inc" step="1">
+                    <if expression="routeStart[i] = start and routeDest[i] = destination">
+                        <then>
+                            <assign variable="found" expression="true"/>
+                            <output expression="&quot;Route: &quot; &amp; routeStart[i] &amp; &quot; to &quot; &amp; routeDest[i] &amp; &quot; Fare: &quot; &amp; routeFare[i]" newline="True"/>
+                        </then>
+                        <else/>
+                    </if>
+                </for>
+                <if expression="found = false">
+                    <then>
+                        <output expression="&quot;No routes found&quot;" newline="True"/>
+                    </then>
+                    <else/>
+                </if>
+                <output expression="&quot;Search again? (Y/N)&quot;" newline="True"/>
+                <input variable="again"/>
+            </do>
+            <output expression="&quot;Goodbye&quot;" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
